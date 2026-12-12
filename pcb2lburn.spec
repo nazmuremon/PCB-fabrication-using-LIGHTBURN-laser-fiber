@@ -1,10 +1,14 @@
 # -*- mode: python ; coding: utf-8 -*-
-# PyInstaller spec for PCB2LBurn Studio (Windows .exe)
+# PyInstaller spec for PCB2LBurn Studio (portable Windows / Linux build)
 #
-#   pyinstaller pcb2lburn.spec
+#   pyinstaller pcb2lburn.spec        (or simply run build_windows.bat /
+#                                      build_linux.sh)
 #
-# Produces dist/PCB2LBurnStudio/PCB2LBurnStudio.exe with the reference
-# template bundled.
+# Produces the portable folder dist/PCB2LBurnStudio/ with
+#   PCB2LBurnStudio(.exe)  the desktop app (no console window)
+#   pcb2lburn-cli(.exe)    the same program with a console, for
+#                          `pcb2lburn-cli convert ...` batch conversion
+# and the reference template bundled.
 
 import os
 
@@ -63,8 +67,27 @@ exe = EXE(
     entitlements_file=None,
 )
 
+exe_cli = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name="pcb2lburn-cli",
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=False,
+    console=True,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+)
+
 coll = COLLECT(
     exe,
+    exe_cli,
     a.binaries,
     a.zipfiles,
     a.datas,

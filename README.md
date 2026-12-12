@@ -46,7 +46,34 @@ KiCad / Altium / Eagle / EasyEDA / ...  ──►  PCB2LBurn Studio  ──►  
 
 ## Install
 
-Requires Python 3.10 or newer.
+### Portable edition (no installation, recommended)
+
+Download from the **[Releases](https://github.com/nazmuremon/PCB-fabrication-using-LIGHTBURN-laser-fiber/releases)**
+page — Python, Qt and every library are included:
+
+| System | Download | Start |
+|---|---|---|
+| Windows 10/11 (64-bit) | `PCB2LBurnStudio-<version>-windows-portable.zip` | unzip, double-click `PCB2LBurnStudio.exe` |
+| Linux (x86_64) | `PCB2LBurnStudio-<version>-linux-x86_64.tar.gz` | extract, double-click `PCB2LBurnStudio` (`./install-shortcut.sh` adds a menu entry) |
+
+The folder also contains `pcb2lburn-cli` for command-line conversion.
+Windows SmartScreen may warn about an unsigned program: *More info → Run
+anyway*.
+
+### One-click start from source
+
+Needs Python 3.10+ (and internet on the first start). Clone or download the
+repository, then:
+
+- **Windows:** double-click **`run_windows.bat`**
+- **Linux:** double-click **`run_linux.sh`** (or `./run_linux.sh`)
+
+The first start creates a private `.venv`, installs all dependencies and
+starts the app; later starts open it directly. On Linux it also adds
+*PCB2LBurn Studio* to the application menu and tells you which Qt system
+packages to install if any are missing.
+
+Manual setup, if you prefer:
 
 ```bash
 git clone https://github.com/nazmuremon/PCB-fabrication-using-LIGHTBURN-laser-fiber.git
@@ -57,13 +84,18 @@ pip install -r requirements.txt
 python -m pcb2lburn
 ```
 
-### Windows executable
+### Building the portable edition yourself
 
-```bash
-pip install -r requirements-dev.txt
-pyinstaller pcb2lburn.spec
-# -> dist/PCB2LBurnStudio/PCB2LBurnStudio.exe
-```
+- **Windows:** double-click **`build_windows.bat`** →
+  `dist\PCB2LBurnStudio\` and `dist\PCB2LBurnStudio-<version>-windows-portable.zip`
+- **Linux:** `./build_linux.sh` →
+  `dist/PCB2LBurnStudio/` and `dist/PCB2LBurnStudio-<version>-linux-x86_64.tar.gz`
+  (build on the oldest distribution you want to support)
+
+Both scripts make their own build environment, install everything, build
+with PyInstaller (`pcb2lburn.spec`) and self-test the result. Pushing a tag
+`v<version>` builds both editions on GitHub Actions and attaches them to a
+release (`.github/workflows/release.yml`).
 
 ## Quick start
 

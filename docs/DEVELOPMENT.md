@@ -25,7 +25,7 @@ pip install -r requirements-dev.txt
 python -m pytest tests                 # ~65 tests, ~20 s
 python -m pcb2lburn                    # GUI
 python -m pcb2lburn convert <inputs…> -o out.lbrn2 [--double-sided]
-pyinstaller pcb2lburn.spec             # Windows build → dist/PCB2LBurnStudio/
+build_windows.bat  /  ./build_linux.sh  # portable build -> dist/ (zip / tar.gz)
 ```
 
 ## Repo layout

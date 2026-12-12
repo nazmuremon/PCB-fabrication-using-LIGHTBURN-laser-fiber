@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **Portable editions** with every dependency included: Windows
+  (`…-windows-portable.zip`, start `PCB2LBurnStudio.exe`) and Linux
+  (`…-linux-x86_64.tar.gz`, start `PCB2LBurnStudio`). Both contain
+  `pcb2lburn-cli` for console batch conversion.
+- One-click build scripts `build_windows.bat` and `build_linux.sh`
+  (own build environment, PyInstaller build, self-test, archive).
+- One-click start from source: `run_windows.bat` and `run_linux.sh` create a
+  private `.venv`, install the dependencies on the first start and launch the
+  app; the Linux script adds an application-menu entry and reports missing Qt
+  system libraries.
+- Release workflow: pushing a `v*` tag builds both portable editions and
+  attaches them to a GitHub release.
+
+### Fixed
+- The windowed build no longer crashes when the CLI writes output (no
+  stdout/stderr in a no-console executable).
+
 ## 1.1.0
 
 ### Added

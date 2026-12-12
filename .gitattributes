@@ -2,3 +2,6 @@
 # reference files are compared byte-for-byte: never convert line endings
 *.lbrn2 -text
 *.svg -text
+# launch / build scripts must keep their native line endings on every checkout
+*.sh  text eol=lf
+*.bat text eol=crlf
